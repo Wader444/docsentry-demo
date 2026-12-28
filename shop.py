@@ -1,7 +1,7 @@
 """Small shop utilities."""
 
 
-def calculate_total(price, quantity, tax_rate=0.18):
+def calculate_total(price, quantity):
     """Calculate the total cost.
 
     Args:
@@ -11,10 +11,10 @@ def calculate_total(price, quantity, tax_rate=0.18):
     Returns:
         Total cost.
     """
-    return price * quantity * (1 + tax_rate)
+    return price * quantity
 
 
-def apply_coupon(total, percent, code):
+def apply_discount(total, percent):
     """Apply a discount.
 
     Args:
@@ -24,19 +24,17 @@ def apply_coupon(total, percent, code):
     Returns:
         Discounted amount.
     """
-    if not code:
-        raise ValueError("coupon code required")
     return total * (1 - percent / 100)
 
 
 class Cart:
     """A shopping cart."""
 
-    def add_item(self, name, price, quantity=1):
+    def add_item(self, name, price):
         """Add an item to the cart.
 
         Args:
             name: Item name.
             price: Item price.
         """
-        self.items.append((name, price, quantity))
+        self.items.append((name, price))
